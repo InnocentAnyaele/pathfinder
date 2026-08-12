@@ -48,6 +48,15 @@ import { TalentSourceRanking } from '@/components/employers/TalentSourceRanking'
 import { HiringDifficulty } from '@/components/employers/HiringDifficulty'
 import { SkillROI } from '@/components/students/SkillROI'
 import { CareerPathway } from '@/components/students/CareerPathway'
+import {
+  DecisionLoop,
+  EmployerTalentFlowMap,
+  GovernmentPriorityMap,
+  InstitutionMarketMap,
+  StakeholderValueGrid,
+  StudentOpportunityMap,
+  WorkforceSignalLayer,
+} from '@/components/insights/StakeholderIntelligence'
 import { concentrations } from '@/lib/curriculumData'
 
 // ── Static concept data — illustrative only ────────────────────────────────
@@ -170,7 +179,7 @@ function Header({ eyebrow, title, subtitle }: { eyebrow: string; title: string; 
     <header className="reveal flex flex-col gap-4 pb-2">
       <div>
         <p className="mb-1 text-[12.5px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--label-tertiary)' }}>{eyebrow}</p>
-        <h1 className="text-[28px] font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-[25px] font-semibold leading-tight tracking-tight sm:text-[28px]">{title}</h1>
         <p className="mt-1.5 text-[15px]" style={{ color: 'var(--label-secondary)' }}>{subtitle}</p>
         <div className="mt-3"><DataBadge /></div>
       </div>
@@ -192,6 +201,7 @@ export default function Home() {
   const avgRelevant = Math.round(programs.reduce((a, p) => a + p.relevantRoleRate, 0) / programs.length)
   const criticalCount = programs.filter((p) => p.alignmentScore < 60).length
   const totalCourses = concentrations.reduce((a, c) => a + c.courses.length, 0)
+  const activeSections = sectionsByTab[tab]
 
   return (
     <div className="flex min-h-screen w-full">
@@ -250,21 +260,57 @@ export default function Home() {
 
       {/* Main canvas */}
       <div className="min-w-0 flex-1">
-        <main className="mx-auto max-w-5xl px-6 py-8 md:px-10">
-          <div className="mb-8 flex items-center justify-end gap-3">
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-              <div className="glass flex gap-1 rounded-xl p-1 md:hidden">
-                {tabs.map((t) => {
-                  const Icon = t.icon
-                  return (
-                    <button key={t.id} onClick={() => selectTab(t.id)} className="rounded-lg p-2" style={{ background: tab === t.id ? 'color-mix(in srgb, var(--indigo) 18%, transparent)' : 'transparent', color: tab === t.id ? 'var(--indigo)' : 'var(--label-tertiary)' }} aria-label={t.label}>
-                      <Icon className="h-4 w-4" />
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
+        <div className="sticky top-0 z-30 border-b bg-[var(--bg)]/95 px-4 py-3 backdrop-blur md:hidden" style={{ borderColor: 'var(--border)' }}>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <Logo />
+            <ThemeToggle />
+          </div>
+          <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+            {tabs.map((t) => {
+              const Icon = t.icon
+              const isActive = tab === t.id
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => selectTab(t.id)}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors"
+                  style={{
+                    background: isActive ? 'var(--surface-solid)' : 'transparent',
+                    color: isActive ? 'var(--label)' : 'var(--label-secondary)',
+                    border: `1px solid ${isActive ? 'var(--border-strong)' : 'transparent'}`,
+                  }}
+                >
+                  <Icon className="h-3.5 w-3.5" style={{ color: isActive ? 'var(--indigo)' : 'var(--label-tertiary)' }} />
+                  {t.label.replace('Academic institutions', 'Institutions').replace('Government & policy', 'Government')}
+                </button>
+              )
+            })}
+          </div>
+          <div className="-mx-1 mt-2 flex gap-1 overflow-x-auto px-1 pb-1">
+            {activeSections.map((s) => {
+              const SIcon = s.icon
+              const isActive = section === s.id
+              return (
+                <button
+                  key={s.id}
+                  onClick={() => setSection(s.id)}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors"
+                  style={{
+                    background: isActive ? 'color-mix(in srgb, var(--indigo) 10%, transparent)' : 'transparent',
+                    color: isActive ? 'var(--indigo)' : 'var(--label-tertiary)',
+                  }}
+                >
+                  <SIcon className="h-3.5 w-3.5" />
+                  {s.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 md:px-10 md:py-8">
+          <div className="mb-8 hidden items-center justify-end gap-3 md:flex">
+            <ThemeToggle />
           </div>
 
           {/* ── Institution ─────────────────────────────────────────────── */}
@@ -272,9 +318,13 @@ export default function Home() {
           {tab === 'institution' && section === 'overview' && (
             <div className="space-y-6">
               <Header eyebrow="Institution dashboard" title="University of Rwanda" subtitle={`Curriculum-to-market alignment across ${programs.length} concentrations.`} />
-              <div className="reveal glass grid grid-cols-1 gap-8 rounded-2xl p-7 md:grid-cols-[auto_1fr] md:items-center">
-                <ActivityRings size={188} rings={[{ value: avgAlignment, color: 'var(--indigo)', label: 'Alignment' }, { value: avgEmployment, color: 'var(--teal)', label: 'Employed' }, { value: avgRelevant, color: 'var(--pink)', label: 'Relevant role' }]} />
-                <div className="grid grid-cols-3 gap-6">
+              <WorkforceSignalLayer />
+              <div className="reveal"><Panel title="Stakeholder value snapshot" subtitle="The same labor-market graph answers different decisions for each audience."><StakeholderValueGrid /></Panel></div>
+              <div className="reveal glass grid grid-cols-1 gap-6 p-5 sm:p-7 md:grid-cols-[auto_1fr] md:items-center">
+                <div className="mx-auto md:mx-0">
+                  <ActivityRings size={188} rings={[{ value: avgAlignment, color: 'var(--indigo)', label: 'Alignment' }, { value: avgEmployment, color: 'var(--teal)', label: 'Employed' }, { value: avgRelevant, color: 'var(--pink)', label: 'Relevant role' }]} />
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
                   {[{ label: 'Alignment', value: avgAlignment, color: 'var(--indigo)' }, { label: 'Employed', value: avgEmployment, color: 'var(--teal)' }, { label: 'Relevant role', value: avgRelevant, color: 'var(--pink)' }].map((r) => (
                     <div key={r.label}>
                       <div className="flex items-center gap-1.5">
@@ -291,6 +341,7 @@ export default function Home() {
                 <StatCard label="Needs attention" value={criticalCount} description="Below the 60-point alignment threshold." icon={AlertTriangle} color={criticalCount > 0 ? 'var(--orange)' : 'var(--green)'} trend={[3, 3, 2, 3, 2, criticalCount]} />
                 <StatCard label="Employer signals" value={employers.length} description="Hiring-demand inputs connected to the portfolio." icon={Building2} color="var(--green)" trend={[2, 3, 3, 4, 5, employers.length]} />
               </section>
+              <div className="reveal"><Panel title="Curriculum decision map" subtitle="Where labor demand, curriculum fit and graduate outcomes point to the next program moves."><InstitutionMarketMap /></Panel></div>
               <div className="reveal grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <button onClick={() => setSection('explorer')} className="glass rounded-2xl p-5 text-left transition-transform hover:-translate-y-0.5">
                   <Network className="h-5 w-5" style={{ color: 'var(--indigo)' }} />
@@ -346,10 +397,12 @@ export default function Home() {
           {tab === 'government' && section === 'overview' && (
             <div className="space-y-6">
               <Header eyebrow="Government dashboard" title="Ministry of Labour — national overview" subtitle="Sector-level supply and demand, mapped to ISCO-08 and ESCO for interoperability." />
+              <WorkforceSignalLayer />
               <div className="reveal"><Panel title="Postings tracked" subtitle="Trailing six months, across all integrated sources." eyebrow="Trend">
                 <div className="mb-4 flex items-baseline gap-2"><span className="tnum text-[40px] font-semibold">7,860</span><span className="text-[14px] font-medium" style={{ color: 'var(--green)' }}>+51% since March</span></div>
                 <TrendArea data={sectorTrend} color="var(--indigo)" />
               </Panel></div>
+              <div className="reveal"><Panel title="Policy priority map" subtitle="Ranking sector gaps by shortage size, demand growth, geography and recommended intervention."><GovernmentPriorityMap /></Panel></div>
               <section className="reveal grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <StatCard label="Occupations mapped" value={3007} description="ISCO-08 / ESCO occupation taxonomy." icon={ShieldCheck} color="var(--blue)" trend={[2.8, 2.9, 2.9, 3.0, 3.0, 3.0]} />
                 <StatCard label="Skills mapped" value={13.9} suffix="k" decimals={1} description="ESCO skill taxonomy." icon={Target} color="var(--purple)" trend={[11, 12, 12.5, 13, 13.5, 13.9]} />
@@ -394,12 +447,14 @@ export default function Home() {
           {tab === 'employers' && section === 'overview' && (
             <div className="space-y-6">
               <Header eyebrow="Employer view" title="Talent pipeline signal" subtitle="Which skills the market is short on, and where postings concentrate." />
+              <WorkforceSignalLayer />
               <section className="reveal grid grid-cols-1 gap-4 sm:grid-cols-4">
                 <StatCard label="Postings tracked" value={38.4} suffix="k" decimals={1} icon={BarChart3} color="var(--indigo)" trend={[24, 28, 31, 34, 36, 38.4]} />
                 <StatCard label="Sources" value={8} icon={Cloud} color="var(--teal)" trend={[3, 4, 5, 6, 7, 8]} />
                 <StatCard label="Postings / month" value={1.1} suffix="k" decimals={1} icon={Target} color="var(--green)" trend={[0.7, 0.8, 0.9, 1.0, 1.0, 1.1]} />
                 <StatCard label="Sectors covered" value={9} icon={Building2} color="var(--orange)" trend={[6, 6, 7, 8, 8, 9]} />
               </section>
+              <div className="reveal"><Panel title="Talent flow map" subtitle="Which institutions and pathways are producing reachable talent, plus salary and hiring-friction signals."><EmployerTalentFlowMap /></Panel></div>
             </div>
           )}
 
@@ -447,6 +502,7 @@ export default function Home() {
           {tab === 'students' && section === 'overview' && (
             <div className="space-y-6">
               <Header eyebrow="Student view" title="Where your skills already fit" subtitle="Pick what you know. See which roles in current postings fit best." />
+              <div className="reveal"><Panel title="Opportunity map" subtitle="Role fit, growth, salary band and the smallest next skill moves."><StudentOpportunityMap /></Panel></div>
               <div className="reveal"><Panel title="Your skills">
                 <div className="flex flex-wrap gap-2">
                   {mySkills.map((s) => (<span key={s} className="rounded-full px-3.5 py-1.5 text-[14px] font-medium text-white" style={{ background: 'var(--indigo)' }}>{s}</span>))}
@@ -459,6 +515,7 @@ export default function Home() {
                   {gapSkills.map((s) => (<span key={s} className="rounded-full px-3 py-1.5 text-[13px] font-medium" style={{ background: 'color-mix(in srgb, var(--orange) 15%, transparent)', color: 'var(--orange)' }}>{s}</span>))}
                 </div>
               </Panel></div>
+              <div className="reveal"><Panel title="How Pathfinder turns signals into action"><DecisionLoop /></Panel></div>
             </div>
           )}
 

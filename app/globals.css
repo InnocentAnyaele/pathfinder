@@ -1,20 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f5f5f8;
-  --surface: rgba(255, 255, 255, 0.86);
+  --bg: #f7f7f5;
+  --surface: rgba(255, 255, 255, 0.94);
   --surface-solid: #ffffff;
-  --surface-hover: rgba(255, 255, 255, 0.98);
-  --border: rgba(15, 15, 25, 0.08);
-  --border-strong: rgba(15, 15, 25, 0.14);
+  --surface-hover: #ffffff;
+  --border: rgba(15, 15, 25, 0.075);
+  --border-strong: rgba(15, 15, 25, 0.12);
   --label: #101014;
   --label-secondary: rgba(30, 30, 40, 0.64);
   --label-tertiary: rgba(30, 30, 40, 0.4);
-  --glow-1: rgba(88, 86, 214, 0.09);
-  --glow-2: rgba(175, 82, 222, 0.07);
-  --shadow: 0 1px 2px rgba(20,20,40,0.04), 0 12px 28px -10px rgba(20,20,40,0.12);
-  --fill: rgba(15, 15, 25, 0.045);
-  --fill-strong: rgba(15, 15, 25, 0.07);
+  --shadow: 0 1px 2px rgba(20,20,40,0.035), 0 10px 24px -18px rgba(20,20,40,0.2);
+  --fill: rgba(15, 15, 25, 0.038);
+  --fill-strong: rgba(15, 15, 25, 0.062);
   --row-hover: rgba(15, 15, 25, 0.03);
 
   --blue: #007aff;
@@ -56,47 +54,12 @@
   --red: #ff6961;
 }
 
-/* Pure-CSS fallback: honor OS dark preference before JS runs / without JS, unless
-   the user has explicitly picked a theme (data-theme is then set and wins). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #050507;
-    --surface: rgba(255, 255, 255, 0.045);
-    --surface-solid: #131316;
-    --surface-hover: rgba(255, 255, 255, 0.075);
-    --border: rgba(255, 255, 255, 0.1);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --label: #f5f5f7;
-    --label-secondary: rgba(235, 235, 245, 0.62);
-    --label-tertiary: rgba(235, 235, 245, 0.38);
-    --glow-1: rgba(94, 92, 230, 0.16);
-    --glow-2: rgba(191, 90, 242, 0.11);
-    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 12px 28px -8px rgba(0,0,0,0.5);
-    --fill: rgba(255, 255, 255, 0.06);
-    --fill-strong: rgba(255, 255, 255, 0.09);
-    --row-hover: rgba(255, 255, 255, 0.035);
-
-    --blue: #0a84ff;
-    --indigo: #7d7aff;
-    --purple: #cd7bf5;
-    --pink: #ff6482;
-    --orange: #ff9f0a;
-    --yellow: #ffd60a;
-    --green: #32d74b;
-    --teal: #64d2ff;
-    --red: #ff6961;
-  }
-}
-
 * { border-color: var(--border); }
 
 html { background: var(--bg); }
 
 body {
-  background:
-    radial-gradient(ellipse 1200px 800px at 12% -10%, var(--glow-1), transparent 60%),
-    radial-gradient(ellipse 900px 700px at 100% 0%, var(--glow-2), transparent 55%),
-    var(--bg);
+  background: var(--bg);
   color: var(--label);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
   -webkit-font-smoothing: antialiased;
@@ -112,16 +75,18 @@ body {
 .glass {
   background: var(--surface);
   border: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  border-radius: 8px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow);
 }
 
 .glass-strong {
   background: var(--surface-solid);
   border: 1px solid var(--border-strong);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  border-radius: 8px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow);
 }
 

@@ -35,7 +35,7 @@ export function CareerPathway() {
               <div className="hidden h-px flex-1 sm:block" style={{ background: i === stages.length - 1 ? 'transparent' : 'var(--border-strong)' }} />
             </div>
           </div>
-          <div className="mt-2 flex-1 rounded-xl p-3 sm:mt-3" style={{ background: s.reached ? 'color-mix(in srgb, var(--indigo) 8%, transparent)' : 'var(--fill)' }}>
+          <div className="mt-2 flex-1 rounded-lg p-3 sm:mt-3" style={{ background: s.reached ? 'color-mix(in srgb, var(--indigo) 8%, transparent)' : 'var(--fill)' }}>
             <p className="text-[14px] font-semibold">{s.role}</p>
             <p className="mt-0.5 text-[12px]" style={{ color: 'var(--label-tertiary)' }}>{s.years} experience</p>
             {s.addSkills.length > 0 && (

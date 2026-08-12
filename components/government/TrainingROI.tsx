@@ -17,7 +17,7 @@ const programs: Program[] = [
 export function TrainingROI() {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-left">
+      <table className="min-w-[820px] w-full border-collapse text-left">
         <thead>
           <tr className="border-b" style={{ borderColor: 'var(--border)' }}>
             <th className="pb-3 text-[12px] font-semibold uppercase tracking-wider" style={{ color: 'var(--label-tertiary)' }}>Program</th>

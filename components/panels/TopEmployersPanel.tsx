@@ -11,7 +11,7 @@ export function TopEmployersPanel({ employers }: { employers: EmployerData[] }) 
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full border-collapse text-left">
+      <table className="min-w-[760px] w-full border-collapse text-left">
         <thead>
           <tr className="border-b" style={{ borderColor: 'var(--border)' }}>
             <th className="pb-3 text-[12.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--label-tertiary)' }}>Company</th>
