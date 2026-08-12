@@ -37,6 +37,7 @@ export function SkillsGapExplorer() {
   const activeIndex = concentrations.findIndex((c) => c.id === selectedId)
   const selected: Concentration = concentrations[activeIndex]
   const { matched, gap, matchPct } = getGapAnalysis(selected)
+  const chipClass = 'inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-[12.5px] leading-snug [overflow-wrap:anywhere]'
 
   return (
     <div className="space-y-0">
@@ -85,8 +86,8 @@ export function SkillsGapExplorer() {
       {/* Insights */}
       <div className="glass mt-4 rounded-2xl p-6">
         <p className="mb-4 text-[14px] font-semibold uppercase tracking-wide" style={{ color: 'var(--label-tertiary)' }}>Analysis & insights</p>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-[auto_1fr]">
-          <div className="flex items-center gap-4">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(300px,1fr)_minmax(360px,0.95fr)]">
+          <div className="flex min-w-0 items-center gap-4">
             <div className="relative h-20 w-20 shrink-0">
               <svg width="80" height="80" style={{ transform: 'rotate(-90deg)' }}>
                 <circle cx="40" cy="40" r="34" fill="none" stroke="var(--border)" strokeWidth="8" />
@@ -96,7 +97,7 @@ export function SkillsGapExplorer() {
                 <span className="tnum text-[20px] font-semibold">{matchPct}%</span>
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-[15px] font-medium">{selected.name}</p>
               <p className="mt-1 text-[13.5px] leading-relaxed" style={{ color: 'var(--label-secondary)' }}>
                 {matched.length} of {selected.occupation.requiredSkills.length} skills employers ask for {selected.occupation.name.toLowerCase()} roles are covered by this concentration&rsquo;s {selected.courses.length} courses.
@@ -104,21 +105,21 @@ export function SkillsGapExplorer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
+          <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+            <div className="min-w-0">
               <p className="mb-2 text-[13px] font-medium" style={{ color: 'var(--green)' }}>Covered ({matched.length})</p>
               <div className="flex flex-wrap gap-1.5">
                 {matched.map((m) => (
-                  <span key={m.skill} className="rounded-full px-2 py-0.5 text-[12.5px]" style={{ background: 'color-mix(in srgb, var(--green) 15%, transparent)', color: 'var(--green)' }}>{m.skill}</span>
+                  <span key={m.skill} className={chipClass} style={{ background: 'color-mix(in srgb, var(--green) 15%, transparent)', color: 'var(--green)' }}>{m.skill}</span>
                 ))}
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="mb-2 text-[13px] font-medium" style={{ color: 'var(--orange)' }}>Gap — not taught ({gap.length})</p>
               <div className="flex flex-wrap gap-1.5">
                 {gap.length === 0 && <span className="text-[13px]" style={{ color: 'var(--label-tertiary)' }}>No gaps — full coverage.</span>}
                 {gap.map((g) => (
-                  <span key={g.skill} className="rounded-full px-2 py-0.5 text-[12.5px]" style={{ background: 'color-mix(in srgb, var(--orange) 15%, transparent)', color: 'var(--orange)' }}>{g.skill}</span>
+                  <span key={g.skill} className={chipClass} style={{ background: 'color-mix(in srgb, var(--orange) 15%, transparent)', color: 'var(--orange)' }}>{g.skill}</span>
                 ))}
               </div>
             </div>

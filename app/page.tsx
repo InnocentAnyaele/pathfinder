@@ -12,8 +12,6 @@ import {
   BarChart3,
   Cloud,
   Compass,
-  Sparkles,
-  Layers,
   LayoutGrid,
   Network,
   Library,
@@ -200,7 +198,7 @@ export default function Home() {
       {/* Preview rail */}
       <aside className="glass sticky top-0 hidden h-screen w-72 shrink-0 flex-col overflow-y-auto md:flex" style={{ borderRadius: 0, borderTop: 'none', borderBottom: 'none', borderLeft: 'none' }}>
         <div className="flex items-center justify-between px-6 py-6">
-          <Logo subtitle="Concept preview" />
+          <Logo />
         </div>
 
         <nav className="flex-1 space-y-1 px-4 pb-4">
@@ -248,26 +246,12 @@ export default function Home() {
             )
           })}
         </nav>
-
-        <div className="p-5">
-          <div className="glass rounded-xl p-3.5 text-[12.5px] leading-relaxed" style={{ color: 'var(--label-tertiary)' }}>
-            <div className="mb-1.5 flex items-center gap-1.5 font-medium" style={{ color: 'var(--label-secondary)' }}>
-              <Layers className="h-3.5 w-3.5" />
-              Standalone build
-            </div>
-            Not connected to any live database.
-          </div>
-        </div>
       </aside>
 
       {/* Main canvas */}
       <div className="min-w-0 flex-1">
         <main className="mx-auto max-w-5xl px-6 py-8 md:px-10">
-          <div className="mb-8 flex items-center justify-between gap-3">
-            <span className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold uppercase tracking-wide" style={{ color: 'var(--orange)' }}>
-              <Sparkles className="h-3 w-3" />
-              Concept preview — illustrative data
-            </span>
+          <div className="mb-8 flex items-center justify-end gap-3">
             <div className="flex items-center gap-2">
               <ThemeToggle />
               <div className="glass flex gap-1 rounded-xl p-1 md:hidden">
